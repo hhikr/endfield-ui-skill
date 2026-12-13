@@ -6,6 +6,8 @@ An agent skill for building UI with an *Arknights: Endfield*-flavoured industria
 
 基本规则每个产品都一样，外观可以按产品换：亮色、底色、切角大小、背景纹理、疏密、动画多少六项都能调，另有四组现成的搭配，免得每个用它的产品都长得一样（见 `references/variation.md`）。
 
+> 非官方项目，界面风格受《明日方舟：终末地》启发，与游戏及其开发商无关，不包含官方游戏素材。
+
 ## 安装
 
 这是一个标准的 [Agent Skills](https://agentskills.io) 包（根目录 `SKILL.md`），不绑定某一家的 agent。挑一种装法：
@@ -248,4 +250,9 @@ flutter run        # 任选一个设备；flutter run -d chrome 也行
 
 ## 许可
 
-`templates/flutter/fonts/Saira.ttf` 是 [Saira](https://github.com/Omnibus-Type/Saira)，SIL Open Font License 1.1（见同目录 `Saira-OFL.txt`）。示例中的名字和数字都是虚构的。本项目与游戏及其开发商无关，不包含任何官方素材。
+仓库中本项目有权授权的 Web 素材（`assets/`）和 UI 模板及组件（`templates/`，第三方内容除外）采用 [PolyForm Noncommercial License 1.0.0](LICENSE)。可以按许可证用于非商业项目、修改和再分发；分发时请保留许可文本或其链接及适用的许可声明。此许可不允许商业使用。
+
+- `templates/flutter/fonts/Saira.ttf` 是 [Saira](https://github.com/Omnibus-Type/Saira)，继续适用 [SIL Open Font License 1.1](templates/flutter/fonts/Saira-OFL.txt)。
+- 网页从 Google Fonts 引用的字体及其他第三方内容适用各自的原许可。项目许可不授予原作名称、商标或素材的权利。
+
+示例中的名字和数字都是虚构的。
