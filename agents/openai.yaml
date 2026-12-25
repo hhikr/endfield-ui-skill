@@ -1,5 +1,5 @@
 interface:
-  display_name: "Endfield UI"
-  short_description: "终末地风味的工业风界面：纸与墨、一种黄、切角、宽体标签，覆盖网页、App、小程序"
+  display_name: "Endfield UI v2"
+  short_description: "终末地瑞士工业精密设计系统：混凝土与深炭双极、双模态零切角几何、Saira 宽体排印、地质等高线与阻尼机械动效，全平台通用"
   brand_color: "#FFFA00"
-  default_prompt: "Use $endfield-ui to design this screen in the Endfield-flavoured industrial style."
+  default_prompt: "Use $endfield-ui to design this interface with the authentic Arknights: Endfield Swiss industrial precision design system."

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ef-polarity="light" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endfield v2.0 Starter — Desktop Split-Polarity Console</title>
+  <link rel="stylesheet" href="../assets/endfield.css" />
+  <style>
+    .console-shell { display: grid; grid-template-rows: auto 1fr; min-height: 100dvh; }
+    .console-bar { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.4rem; background: #171717; color: #fff; }
+    .console-body { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(290px,0.6fr); }
+    .console-main { padding: 1.75rem; background: var(--ef-bg-2); }
+    .console-side { padding: 1.65rem; background: #171717; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    @media (max-width: 860px) { .console-body { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="ef">
+  <div class="console-shell">
+    <header class="console-bar">
+      <span class="ef-breadcrumb" style="color:#bfbfbf;">WORKSPACE // CONSOLE</span>
+      <span class="ef-keycap">⌘K</span>
+    </header>
+    <div class="console-body">
+      <main class="console-main ef-dot-grid">
+        <div class="ef-card" style="overflow-x:auto;">
+          <table class="ef-table-swiss">
+            <thead><tr class="ef-surface-stripe"><th>ID</th><th>服务节点</th><th>延迟</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td class="ef-wide">01</td><td>边缘路由代理</td><td class="ef-wide">11.4 ms</td><td class="ef-wide" style="color:var(--ef-yellow-ink);">ONLINE</td></tr>
+              <tr><td class="ef-wide">02</td><td>流式聚合引擎</td><td class="ef-wide">18.2 ms</td><td class="ef-wide" style="color:var(--ef-yellow-ink);">SCALING</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+      <aside class="console-side">
+        <div>
+          <span class="ef-breadcrumb" style="color:var(--ef-yellow);">INSPECTOR</span>
+          <h2 style="margin:0.5rem 0;">节点详情</h2>
+          <p style="font-size:0.875rem;color:#bfbfbf;line-height:1.6;">下方双环胶囊按钮靠右紧凑排布，保持 ≤ 248px 的硬件按键比例；如需通栏块级提交按钮，推荐改用矩形 .ef-btn-morph--block。</p>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="ef-btn-pill ef-btn-pill--yellow">
+            <span class="ef-pill-track" aria-hidden="true"></span>
+            <span>应用变更</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

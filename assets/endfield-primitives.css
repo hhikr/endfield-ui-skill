@@ -1,0 +1,1450 @@
+/* ==========================================================================
+   Arknights: Endfield — Authentic Modular Design Primitives (v2.0)
+   --------------------------------------------------------------------------
+   Forensically grounded in:
+     - 7 official Hypergryph / Gryphline web properties (official-v4, v1.7)
+     - Official SKLAND Endfield Wiki production tokens (ef-color-all)
+     - 19 official in-game UI screenshots (DEV Comm #4499/#7014 & Handbook)
+
+   Core Architectural Principles:
+     1. Dual-polarity daylight concrete (#FFFFFF..#CFCFCF) + charcoal (#101010..#383838)
+     2. Bimodal geometry: 0-6px crisp cards/tiles/tabs + 9999px double-ring pills
+        + 50% circular utility buttons (ZERO 45deg chamfered buttons!)
+     3. Clean tonal & ambient depth + flush interior -45deg micro-stripes
+        strictly inside bounds (ZERO offset diagonal hatch drop shadows!)
+     4. Non-bouncy damped mechanical motion + strict prefers-reduced-motion parity
+   ========================================================================== */
+
+/* ---------- 0. Bundled Open-Source Variable UI Font (Saira, SIL OFL 1.1) ---------- */
+
+@font-face {
+  font-family: 'Saira';
+  src: url('./fonts/Saira-var.woff2') format('woff2');
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 1. Polarity-Invariant & Campaign-Modulated Global Tokens ---------- */
+
+:root {
+  /* Calibrated Brand Yellow & CTA Triad (campaign-modulated, polarity-invariant) */
+  --ef-yellow: #fffa00;
+  --ef-yellow-wiki: #fff100;
+  --ef-yellow-cta: #f2e200;
+  --ef-yellow-hover: #f2e861;
+  --ef-yellow-pressed: #918800;
+  --ef-yellow-active: #eeea00;
+  --ef-yellow-ink-dark: #fffa00;
+  --ef-yellow-ink-light: #6e5600;
+  --ef-briefing-gold: #ffe36b;
+  --ef-briefing-gold-deep: #f1ca41;
+
+  /* Restrained 1:1:4 Print-Registration Tricolor Triad */
+  --ef-tri-magenta: #ff00f0;
+  --ef-tri-magenta-alt: #ff1aac;
+  --ef-tri-yellow: #fffa00;
+  --ef-tri-mint: #00ffa2;
+  --ef-tri-neutral: #d9d9d9;
+
+  /* 5 Combat Elements (SKLAND Ka) */
+  --ef-elem-heat: #ff623d;
+  --ef-elem-electric: #ffc000;
+  --ef-elem-cryo: #21c6d0;
+  --ef-elem-nature: #abbf00;
+  --ef-elem-physical: #5f5f5f;
+
+  /* Polarity-Invariant Notification & Blueprint Accents */
+  --ef-remind-orange: #ff7500;
+  --ef-blueprint-holo: #30b8e8;
+
+  /* Frosted Blur Ladder (aligned with tokens.json elevation.blur) */
+  --ef-blur-sm: 5px;
+  --ef-blur-panel: 8px;
+  --ef-blur-md: 12px;
+  --ef-blur-overlay: 12px;
+
+  /* Unified Typography: v1.0 Saira Wide-Axis (wdth 100–125) + Official HarmonyOS Sans SC / Noto Sans SC */
+  --ef-font-ui: 'Saira', 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --ef-font-text: 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --ef-font-sans: var(--ef-font-ui);
+  --ef-font-display: 'Saira', 'HarmonyOS Sans SC', 'Noto Sans SC', sans-serif;
+  --ef-font-latin: 'Saira', 'HarmonyOS Sans SC', 'Noto Sans SC', sans-serif;
+  --ef-font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --ef-wide: 112%;
+  --ef-wider: 125%;
+  --ef-optical-scale: 0.65;
+
+  /* Bimodal Geometry Radii (Zero Chamfer Cuts) */
+  --ef-radius-sharp: 0px;
+  --ef-radius-micro: 2px;
+  --ef-radius-card: 4px;
+  --ef-radius-hover: 6px;
+  --ef-radius-pill: 9999px;
+  --ef-radius-circle: 50%;
+
+  /* Engineered Mechanical Motion Curves (Verified Live Production) */
+  --ef-ease-decel: cubic-bezier(0.22, 1, 0.36, 1);
+  --ef-ease-snap: cubic-bezier(0.35, 0, 0.25, 1);
+  --ef-ease-hero: cubic-bezier(0.16, 1, 0.3, 1);
+  --ef-ease-wipe: cubic-bezier(0.78, 0.14, 0.15, 0.86);
+  --ef-ease-boot: cubic-bezier(1, 0, 0.7, 1);
+  --ef-ease-glide: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --ef-dur-micro: 160ms;
+  --ef-dur-hover: 200ms;
+  --ef-dur-panel: 300ms;
+  --ef-dur-reveal: 380ms;
+  --ef-dur-boot: 600ms;
+}
+
+/* ---------- 2. Light Concrete Polarity Tokens (Default) ---------- */
+
+:where(:root),
+:where([data-theme="light"]),
+:where(.ef-panel-two-tone__body),
+.ef-surface-light,
+[data-ef-polarity="light"][data-ef-polarity] {
+  /* Daylight Industrial Concrete Surface Ladder */
+  --ef-bg-0: #ffffff;
+  --ef-bg-1: #fafafa;
+  --ef-bg-2: #f2f2f2;
+  --ef-bg-3: #e6e6e6;
+  --ef-bg-4: #d9d9d9;
+  --ef-bg-5: #cfcfcf;
+  --ef-bg-6: #cfcfcf;
+
+  /* Ink & Structural Hairline Ladder (WCAG 2.1 AA >= 4.5:1 on bg-0..bg-2) */
+  --ef-ink-1: #191919;
+  --ef-ink-2: #292929;
+  --ef-ink-3: #5e5e5e;
+  --ef-ink-4: #6b6b6b;
+  --ef-ink-disabled: #a7a7a7;
+  --ef-border: #d0d0d0;
+  --ef-border-subtle: #dedede;
+  --ef-border-strong: #606060;
+
+  /* Polarity-Dependent Yellow Ink & Contrast Pair */
+  --ef-yellow-ink: #6e5600; /* WCAG AA 6.27:1 on #F2F2F2, 7.01:1 on #FFFFFF */
+  --ef-yellow-decorative: #cc9900; /* SKLAND rank/icon accent only, non-body-text */
+  --ef-on-yellow: #191919;
+
+  /* 6-Tier Rarity Scale (Light Calibrated — SKLAND Ja) */
+  --ef-rarity-1: #8c8c8c;
+  --ef-rarity-2: #6d9a00;
+  --ef-rarity-3: #1da6e0;
+  --ef-rarity-4: #9959ff;
+  --ef-rarity-5: #cc9900;
+  --ef-rarity-6: #e56700;
+
+  /* Functional Status Tokens (Light Calibrated) */
+  --ef-status-info: #1cb7f0;
+  --ef-status-info-ink: #006994;
+  --ef-status-success: #7dcb1a;
+  --ef-status-success-ink: #3b6600;
+  --ef-status-warning: #e1bd00;
+  --ef-status-warning-ink: #6e5600;
+  --ef-status-error: #f95a5e;
+  --ef-status-error-ink: #b42327;
+
+  /* Interior Surface Micro-Texture, Component Polarity Accents & Ambient Elevation */
+  --ef-scrim: rgba(25, 25, 25, 0.56);
+  --ef-contour-color: rgba(25, 25, 25, 0.08);
+  --ef-stripe-color: rgba(25, 25, 25, 0.06);
+  --ef-stripe-strong: rgba(25, 25, 25, 0.14);
+  --ef-dot-color: rgba(25, 25, 25, 0.12);
+  --ef-surface-frosted: rgba(255, 255, 255, 0.78);
+
+  --ef-pill-halo: rgba(25, 25, 25, 0.24);
+  --ef-pill-halo-hover: rgba(25, 25, 25, 0.48);
+  --ef-pagination-active: #191919;
+  --ef-bracket-color: #191919;
+
+  --ef-shadow-ambient: 0 6px 20px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --ef-shadow-card: 0 0 8px rgba(0, 0, 0, 0.15);
+  --ef-shadow-dial: 0 0 10px rgba(2, 2, 2, 0.30);
+  --ef-shadow-rail: 0 0 16px rgba(0, 0, 0, 0.10);
+  --ef-shadow-modal: 0 8px 28px rgba(0, 0, 0, 0.38);
+
+  color-scheme: light;
+}
+
+/* ---------- 3. Dark Charcoal & Obsidian Polarity Tokens ---------- */
+
+:where([data-theme="dark"]),
+:where(.ef-panel-two-tone__head),
+:where(.ef-schematic-band--locked),
+.ef-surface-dark,
+[data-ef-polarity="dark"][data-ef-polarity] {
+  --ef-bg-0: #101010;
+  --ef-bg-1: #141414;
+  --ef-bg-2: #171717;
+  --ef-bg-3: #191919;
+  --ef-bg-4: #212121;
+  --ef-bg-5: #2c2d2e;
+  --ef-bg-6: #383838;
+
+  --ef-ink-1: #ffffff;
+  --ef-ink-2: #eeeeee;
+  --ef-ink-3: #bfbfbf;
+  --ef-ink-4: #8c8c8c;
+  --ef-ink-disabled: #5c5c5c;
+  --ef-border: rgba(255, 255, 255, 0.14);
+  --ef-border-subtle: rgba(255, 255, 255, 0.08);
+  --ef-border-strong: rgba(255, 255, 255, 0.28);
+
+  --ef-yellow-ink: var(--ef-yellow-ink-dark);
+  --ef-yellow-decorative: #ffcc00;
+  --ef-on-yellow: #141414;
+
+  /* 6-Tier Rarity Scale (Dark Calibrated — SKLAND qa) */
+  --ef-rarity-1: #b2b2b2;
+  --ef-rarity-2: #b4d945;
+  --ef-rarity-3: #33c2ff;
+  --ef-rarity-4: #b380ff;
+  --ef-rarity-5: #ffcc00;
+  --ef-rarity-6: #ff7100;
+
+  --ef-status-info: #33c2ff;
+  --ef-status-info-ink: #33c2ff;
+  --ef-status-success: #b4d945;
+  --ef-status-success-ink: #b4d945;
+  --ef-status-warning: #ffcc00;
+  --ef-status-warning-ink: #ffcc00;
+  --ef-status-error: #ff8080;
+  --ef-status-error-ink: #ff8080;
+
+  --ef-scrim: rgba(18, 18, 18, 0.86);
+  --ef-contour-color: rgba(255, 255, 255, 0.07);
+  --ef-stripe-color: rgba(255, 255, 255, 0.08);
+  --ef-stripe-strong: rgba(255, 255, 255, 0.14);
+  --ef-dot-color: rgba(255, 255, 255, 0.11);
+  --ef-surface-frosted: rgba(23, 23, 23, 0.78);
+
+  --ef-pill-halo: rgba(255, 255, 255, 0.34);
+  --ef-pill-halo-hover: var(--ef-yellow);
+  --ef-pagination-active: var(--ef-yellow);
+  --ef-bracket-color: var(--ef-yellow);
+
+  --ef-shadow-ambient: 0 8px 24px rgba(0, 0, 0, 0.32), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --ef-shadow-card: 0 0 10px rgba(0, 0, 0, 0.32);
+  --ef-shadow-dial: 0 0 12px rgba(0, 0, 0, 0.45);
+  --ef-shadow-rail: 0 0 20px rgba(0, 0, 0, 0.36);
+  --ef-shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.52);
+
+  color-scheme: dark;
+}
+
+/* ---------- 4. Opt-In Campaign Theme Modulation (Version Briefing Gold) ---------- */
+
+[data-ef-campaign="briefing-gold"] {
+  --ef-yellow: #ffe36b;
+  --ef-yellow-cta: #f1ca41;
+  --ef-yellow-hover: #f7d654;
+  --ef-yellow-pressed: #b8961f;
+  --ef-yellow-active: #f1ca41;
+  --ef-yellow-ink-dark: #ffe36b;
+  --ef-tri-yellow: #ffe36b;
+}
+
+/* ---------- 5. Opt-In Base & Utility Primitives ---------- */
+
+.ef-tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ef-font-ui,
+.ef-font-sans {
+  font-family: var(--ef-font-ui);
+}
+
+.ef-font-text {
+  font-family: var(--ef-font-text);
+}
+
+.ef-wide {
+  font-family: var(--ef-font-ui);
+  font-stretch: var(--ef-wide);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ef-wider {
+  font-family: var(--ef-font-ui);
+  font-stretch: var(--ef-wider);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ef-font-display {
+  font-family: var(--ef-font-display);
+  font-stretch: var(--ef-wider);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ef-font-latin {
+  font-family: var(--ef-font-latin);
+  font-stretch: var(--ef-wide);
+}
+
+.ef-font-mono {
+  font-family: var(--ef-font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ef-surface-light {
+  background-color: var(--ef-bg-2);
+  color: var(--ef-ink-1);
+}
+
+.ef-surface-dark {
+  background-color: var(--ef-bg-2);
+  color: var(--ef-ink-1);
+}
+
+/* Accessible focus baseline */
+.ef-btn-morph:focus-visible,
+.ef-btn-pill:focus-visible,
+.ef-btn-icon:focus-visible,
+.ef-btn-back:focus-visible,
+.ef-tab:focus-visible,
+.ef-pagination__dial:focus-visible {
+  outline: 2px solid var(--ef-ink-1);
+  outline-offset: 3px;
+}
+
+/* ---------- 6. Signature Web Morphing CTA (.ef-btn-morph) ----------
+   Authentic official-v4 .Button_button:
+   - Crisp 2px radius softening to 6px on hover (ZERO chamfer cuts!)
+   - Left #FFFA00 vertical bar morphs via clip-path into a right-pointing
+     triangle and slides +0.875rem right over 200ms
+   -------------------------------------------------------------------- */
+
+.ef-btn-morph {
+  --ef-morph-pad-y: 0.7rem;
+  --ef-morph-pad-r: 1.35rem;
+  --ef-morph-pad-l: 1.75rem;
+  --ef-morph-bar-left: 0.875rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  min-height: 2.75rem;
+  padding: var(--ef-morph-pad-y) var(--ef-morph-pad-r) var(--ef-morph-pad-y) var(--ef-morph-pad-l);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--ef-radius-micro);
+  background-color: #383838;
+  color: #ffffff;
+  font-family: var(--ef-font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.18);
+  transition:
+    background-color var(--ef-dur-hover) var(--ef-ease-decel),
+    border-radius var(--ef-dur-hover) var(--ef-ease-decel),
+    color var(--ef-dur-hover) var(--ef-ease-decel),
+    box-shadow var(--ef-dur-hover) var(--ef-ease-decel),
+    transform var(--ef-dur-micro) var(--ef-ease-snap);
+}
+
+/* Left accent vertical bar -> right-pointing triangle morph (balanced optical gap in both states) */
+.ef-btn-morph::after {
+  content: "";
+  position: absolute;
+  left: var(--ef-morph-bar-left);
+  top: 50%;
+  width: 0.5rem;
+  height: 1.05rem;
+  background-color: var(--ef-yellow);
+  transform: translateY(-50%) translateX(0);
+  clip-path: polygon(0 0, 32% 0, 32% 100%, 0 100%);
+  transition:
+    clip-path var(--ef-dur-hover) var(--ef-ease-decel),
+    transform var(--ef-dur-hover) var(--ef-ease-decel),
+    background-color var(--ef-dur-hover) var(--ef-ease-decel);
+}
+
+.ef-btn-morph__label {
+  position: relative;
+  z-index: 1;
+  transition: transform var(--ef-dur-hover) var(--ef-ease-decel);
+}
+
+.ef-btn-morph:hover,
+.ef-btn-morph:focus-visible {
+  background-color: #484848;
+  border-radius: var(--ef-radius-hover);
+}
+
+.ef-btn-morph:hover::after,
+.ef-btn-morph:focus-visible::after {
+  clip-path: polygon(0 16%, 100% 50%, 0 84%, 0 84%);
+  transform: translateY(-50%) translateX(0.22rem);
+}
+
+.ef-btn-morph:hover .ef-btn-morph__label,
+.ef-btn-morph:focus-visible .ef-btn-morph__label {
+  transform: translateX(0.45rem);
+}
+
+.ef-btn-morph:active {
+  background-color: #282828;
+  transform: scale(0.988);
+}
+
+.ef-btn-morph--light {
+  background-color: #ffffff;
+  color: #191919;
+  border-color: var(--ef-border);
+  box-shadow: var(--ef-shadow-card);
+}
+
+.ef-btn-morph--light::after {
+  background-color: #191919;
+}
+
+.ef-btn-morph--light:hover,
+.ef-btn-morph--light:focus-visible {
+  background-color: #f0f0f0;
+}
+
+.ef-btn-morph--light:hover::after,
+.ef-btn-morph--light:focus-visible::after {
+  background-color: var(--ef-yellow-ink-light);
+}
+
+.ef-btn-morph--light:active {
+  background-color: #d9d9d9;
+}
+
+.ef-btn-morph--yellow {
+  background-color: var(--ef-yellow-cta);
+  color: var(--ef-on-yellow);
+  border-color: transparent;
+}
+
+.ef-btn-morph--yellow::after {
+  background-color: var(--ef-on-yellow);
+}
+
+.ef-btn-morph--yellow:hover,
+.ef-btn-morph--yellow:focus-visible {
+  background-color: var(--ef-yellow-hover);
+}
+
+.ef-btn-morph--yellow:active {
+  background-color: var(--ef-yellow-pressed);
+}
+
+.ef-btn-morph:disabled,
+.ef-btn-morph[aria-disabled="true"] {
+  background-color: #888888;
+  color: #d4d4d4;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.ef-btn-morph:disabled::after,
+.ef-btn-morph[aria-disabled="true"]::after {
+  background-color: #666666;
+}
+
+.ef-btn-morph--block {
+  width: 100%;
+  max-width: 24rem;
+}
+
+/* ---------- 7. Signature In-Game Double-Ring Full-Pill CTA (.ef-btn-pill) ----------
+   Observed across 9+ official in-game screens (Confirm, Save, Claim All,
+   Auto-Rotate, Teleport): 9999px pill + 1px concentric outer halo + technical
+   dot-line track (•──── Label).
+   PROPORTION RULE: High-radius pills MUST stay compact (max-width: 15.5rem /
+   248px, aspect ratio <= ~5.5:1). NEVER stretch a 9999px pill to full width;
+   use rectangular .ef-btn-morph for wide/block actions.
+   --------------------------------------------------------------------------------- */
+
+.ef-btn-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: fit-content;
+  min-width: 9.25rem;
+  max-width: 15.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.5rem;
+  border: 1px solid rgba(25, 25, 25, 0.14);
+  border-radius: var(--ef-radius-pill);
+  background-color: #f2f2f2;
+  color: #191919;
+  font-family: var(--ef-font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ef-dur-micro) var(--ef-ease-snap),
+    color var(--ef-dur-micro) var(--ef-ease-snap),
+    border-color var(--ef-dur-micro) var(--ef-ease-snap),
+    transform var(--ef-dur-micro) var(--ef-ease-snap);
+}
+
+/* Concentric 1px outer double-ring hairline halo */
+.ef-btn-pill::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--ef-pill-halo);
+  border-radius: var(--ef-radius-pill);
+  pointer-events: none;
+  transition:
+    border-color var(--ef-dur-micro) var(--ef-ease-snap),
+    transform var(--ef-dur-micro) var(--ef-ease-snap);
+}
+
+.ef-btn-pill:hover,
+.ef-btn-pill:focus-visible {
+  background-color: #ffffff;
+}
+
+.ef-btn-pill:hover::before,
+.ef-btn-pill:focus-visible::before {
+  border-color: var(--ef-pill-halo-hover);
+}
+
+.ef-btn-pill:active {
+  transform: scale(0.985);
+}
+
+.ef-btn-pill--yellow {
+  --ef-pill-halo: color-mix(in srgb, var(--ef-yellow-cta) 68%, transparent);
+  --ef-pill-halo-hover: var(--ef-yellow-cta);
+  background-color: var(--ef-yellow-cta);
+  color: var(--ef-on-yellow);
+  border-color: transparent;
+}
+
+.ef-btn-pill--yellow:hover,
+.ef-btn-pill--yellow:focus-visible {
+  background-color: var(--ef-yellow-hover);
+}
+
+.ef-btn-pill--yellow:active {
+  background-color: var(--ef-yellow-pressed);
+}
+
+.ef-btn-pill--dark {
+  background-color: #2c2d2e;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.ef-btn-pill--dark:hover,
+.ef-btn-pill--dark:focus-visible {
+  background-color: #3d3f42;
+}
+
+/* Technical dot-line track (•────) inside double-ring pill CTA */
+.ef-pill-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.ef-pill-track::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.ef-pill-track::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background-color: currentColor;
+  transition: width var(--ef-dur-micro) var(--ef-ease-snap);
+}
+
+.ef-btn-pill:hover .ef-pill-track::after {
+  width: 24px;
+}
+
+/* ---------- 8. Circular Icon Utility Button (.ef-btn-icon) & Back Button ---------- */
+
+.ef-btn-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--ef-border);
+  border-radius: var(--ef-radius-circle);
+  background-color: var(--ef-bg-0);
+  color: var(--ef-ink-1);
+  cursor: pointer;
+  transition:
+    background-color var(--ef-dur-micro) var(--ef-ease-snap),
+    border-color var(--ef-dur-micro) var(--ef-ease-snap),
+    color var(--ef-dur-micro) var(--ef-ease-snap),
+    transform var(--ef-dur-hover) var(--ef-ease-decel);
+}
+
+.ef-btn-icon:hover,
+.ef-btn-icon:focus-visible {
+  background-color: var(--ef-yellow);
+  border-color: var(--ef-yellow);
+  color: var(--ef-on-yellow);
+}
+
+.ef-btn-icon--close svg,
+.ef-btn-icon--close .ef-icon-glyph {
+  transition: transform var(--ef-dur-hover) var(--ef-ease-decel);
+}
+
+.ef-btn-icon--close:hover svg,
+.ef-btn-icon--close:hover .ef-icon-glyph {
+  transform: rotate(90deg);
+}
+
+.ef-btn-back {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #383838;
+  color: #ffffff;
+  font-family: var(--ef-font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color var(--ef-dur-hover) var(--ef-ease-decel);
+}
+
+.ef-btn-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    rgba(255, 255, 255, 0.06) 4px 5px
+  );
+  pointer-events: none;
+}
+
+.ef-btn-back > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ef-btn-back:hover,
+.ef-btn-back:focus-visible {
+  background-color: #626262;
+}
+
+.ef-btn-back:active {
+  background-color: #282828;
+}
+
+/* ---------- 9. Tactile Hardware Pill Pagination (.ef-pagination) ---------- */
+
+.ef-pagination {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem;
+  border-radius: var(--ef-radius-pill);
+  background-color: var(--ef-bg-3);
+  color: var(--ef-ink-1);
+  overflow: hidden;
+}
+
+.ef-pagination::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    var(--ef-stripe-color) 4px 5px
+  );
+  pointer-events: none;
+}
+
+.ef-pagination > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ef-pagination__dial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border: 2px solid var(--ef-bg-3);
+  border-radius: var(--ef-radius-circle);
+  background-color: var(--ef-bg-1);
+  color: var(--ef-ink-1);
+  box-shadow: var(--ef-shadow-dial);
+  cursor: pointer;
+  transition:
+    background-color var(--ef-dur-micro) var(--ef-ease-snap),
+    color var(--ef-dur-micro) var(--ef-ease-snap),
+    transform var(--ef-dur-micro) var(--ef-ease-snap);
+}
+
+.ef-pagination__dial:hover,
+.ef-pagination__dial:focus-visible {
+  background-color: var(--ef-yellow);
+  color: var(--ef-on-yellow);
+}
+
+.ef-pagination__dial:active {
+  background-color: var(--ef-yellow-active);
+  transform: scale(0.95);
+}
+
+.ef-pagination__index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.75rem;
+  font-family: var(--ef-font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-pagination__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--ef-radius-circle);
+  background-color: var(--ef-ink-4);
+  transition:
+    width var(--ef-dur-micro) var(--ef-ease-snap),
+    background-color var(--ef-dur-micro) var(--ef-ease-snap);
+}
+
+.ef-pagination__dot.is-active {
+  width: 1.25rem;
+  border-radius: var(--ef-radius-pill);
+  background-color: var(--ef-pagination-active);
+}
+
+/* ---------- 10. Flush Interior Diagonal Micro-Stripe (.ef-surface-stripe) ----------
+   STRICT RULE: Always flush INSIDE bounds (inset: 0). NEVER offset as a shadow!
+   -------------------------------------------------------------------------------- */
+
+.ef-surface-stripe {
+  position: relative;
+  overflow: hidden;
+}
+
+.ef-surface-stripe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    var(--ef-stripe-color) 4px 5.5px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ef-surface-stripe > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ef-surface-stripe--strong::before {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    var(--ef-stripe-strong) 4px 5.5px
+  );
+}
+
+/* Official .HallowText: flush diagonal stripes clipped strictly inside giant display type */
+.ef-hallow-text {
+  display: inline-block;
+  font-family: var(--ef-font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 3px,
+    var(--ef-ink-1) 3px 4.5px
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.28;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- 11. Restrained 1:1:4 Tricolor Print-Registration Accents ---------- */
+
+.ef-tricolor-rule {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(
+    90deg,
+    var(--ef-tri-magenta) 0 16.66%,
+    var(--ef-tri-yellow) 16.66% 33.33%,
+    var(--ef-tri-mint) 33.33% 100%
+  );
+}
+
+/* Vertical margin registration bar paired with concrete #D9D9D9 (color-bar.png) */
+.ef-tricolor-bar {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 6px 10px;
+  width: 16px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.ef-tricolor-bar::before {
+  content: "";
+  grid-column: 1;
+  background: linear-gradient(
+    180deg,
+    var(--ef-tri-magenta-alt) 0 28%,
+    var(--ef-tri-mint) 28% 58%,
+    var(--ef-tri-yellow) 58% 76%,
+    rgba(255, 250, 0, 0) 100%
+  );
+}
+
+.ef-tricolor-bar::after {
+  content: "";
+  grid-column: 2;
+  height: 58%;
+  background-color: var(--ef-tri-neutral);
+}
+
+/* ---------- 12. Active Selection Reticle L-Brackets, Keycaps & Diamond Badges ---------- */
+
+/* Strict usage: ONLY on active/selected target reticles, never decorative card spam */
+.ef-reticle-brackets {
+  position: relative;
+  --ef-bracket-size: 10px;
+  --ef-bracket-weight: 2px;
+}
+
+.ef-reticle-brackets::before,
+.ef-reticle-brackets::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+.ef-reticle-brackets::before {
+  background-image:
+    linear-gradient(var(--ef-bracket-color), var(--ef-bracket-color)),
+    linear-gradient(var(--ef-bracket-color), var(--ef-bracket-color)),
+    linear-gradient(var(--ef-bracket-color), var(--ef-bracket-color)),
+    linear-gradient(var(--ef-bracket-color), var(--ef-bracket-color));
+  background-position:
+    top left,
+    top left,
+    top right,
+    top right;
+  background-size:
+    var(--ef-bracket-size) var(--ef-bracket-weight),
+    var(--ef-bracket-weight) var(--ef-bracket-size),
+    var(--ef-bracket-size) var(--ef-bracket-weight),
+    var(--ef-bracket-weight) var(--ef-bracket-size);
+}
+
+.ef-reticle-brackets::after {
+  background-image:
+    linear-gradient(var(--ef-bracket-color), var(--ef-bracket-color)),
+    linear-gradient(var(--ef-bracket-color), var(--ef-bracket-color)),
+    linear-gradient(var(--ef-bracket-color), var(--ef-bracket-color)),
+    linear-gradient(var(--ef-bracket-color), var(--ef-bracket-color));
+  background-position:
+    bottom left,
+    bottom left,
+    bottom right,
+    bottom right;
+  background-size:
+    var(--ef-bracket-size) var(--ef-bracket-weight),
+    var(--ef-bracket-weight) var(--ef-bracket-size),
+    var(--ef-bracket-size) var(--ef-bracket-weight),
+    var(--ef-bracket-weight) var(--ef-bracket-size);
+}
+
+/* Dark 2px keyboard prompt keycap ([Q], [E], ESC) */
+.ef-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.375rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--ef-radius-micro);
+  background-color: #212121;
+  color: #ffffff;
+  font-family: var(--ef-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Signature #FF7500 rotated 45deg orange unread diamond badge */
+.ef-badge-diamond {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--ef-remind-orange);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ---------- 13. Crisp Tabs, Cards, Rarity Tiles & Element Tags ---------- */
+
+.ef-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ef-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--ef-radius-micro);
+  background: transparent;
+  color: var(--ef-ink-3);
+  font-family: var(--ef-font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--ef-dur-micro) var(--ef-ease-snap),
+    color var(--ef-dur-micro) var(--ef-ease-snap),
+    border-color var(--ef-dur-micro) var(--ef-ease-snap);
+}
+
+.ef-tab:hover {
+  background-color: var(--ef-bg-3);
+  color: var(--ef-ink-1);
+}
+
+.ef-tab--active,
+.ef-tab[aria-selected="true"] {
+  background-color: var(--ef-yellow);
+  color: var(--ef-on-yellow);
+}
+
+.ef-tab--sheet.ef-tab--active,
+.ef-tab--sheet[aria-selected="true"] {
+  background-color: var(--ef-bg-0);
+  color: var(--ef-ink-1);
+  border-color: var(--ef-border);
+}
+
+/* Clean tonal cards (4px radius, ambient shadow, zero chamfers) */
+.ef-card {
+  position: relative;
+  border: 1px solid var(--ef-border-subtle);
+  border-radius: var(--ef-radius-card);
+  background-color: var(--ef-bg-0);
+  color: var(--ef-ink-1);
+  box-shadow: var(--ef-shadow-ambient);
+}
+
+.ef-card--frosted {
+  background-color: var(--ef-surface-frosted);
+  backdrop-filter: blur(var(--ef-blur-md));
+  -webkit-backdrop-filter: blur(var(--ef-blur-md));
+}
+
+/* Two-tone dark-header + light-body architectural briefing panel (vb_panel.png) */
+.ef-panel-two-tone {
+  border-radius: var(--ef-radius-card);
+  overflow: hidden;
+  border: 1px solid var(--ef-border);
+  box-shadow: var(--ef-shadow-ambient);
+}
+
+.ef-panel-two-tone__head {
+  position: relative;
+  padding: 0.875rem 1.25rem;
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border-bottom: 2px solid var(--ef-briefing-gold-deep);
+}
+
+.ef-panel-two-tone__body {
+  padding: 1.25rem;
+  background-color: #fafafa;
+  color: #191919;
+}
+
+/* 6-Tier Rarity Tile with 0% -> 30% vertical gradient wash & 3px bottom bar */
+.ef-rarity-tile {
+  --ef-tile-rarity: var(--ef-rarity-1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border: 1px solid var(--ef-border);
+  border-radius: var(--ef-radius-card);
+  background-color: var(--ef-bg-0);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--ef-tile-rarity) 0%, transparent) 15%,
+    color-mix(in srgb, var(--ef-tile-rarity) 30%, transparent) 100%
+  );
+  overflow: hidden;
+  transition:
+    border-color var(--ef-dur-micro) var(--ef-ease-snap),
+    transform var(--ef-dur-micro) var(--ef-ease-snap);
+}
+
+.ef-rarity-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--ef-tile-rarity);
+}
+
+.ef-rarity-tile[data-rarity="1"] { --ef-tile-rarity: var(--ef-rarity-1); }
+.ef-rarity-tile[data-rarity="2"] { --ef-tile-rarity: var(--ef-rarity-2); }
+.ef-rarity-tile[data-rarity="3"] { --ef-tile-rarity: var(--ef-rarity-3); }
+.ef-rarity-tile[data-rarity="4"] { --ef-tile-rarity: var(--ef-rarity-4); }
+.ef-rarity-tile[data-rarity="5"] { --ef-tile-rarity: var(--ef-rarity-5); }
+.ef-rarity-tile[data-rarity="6"] { --ef-tile-rarity: var(--ef-rarity-6); }
+
+/* 5 Combat Element Tags */
+.ef-element-tag {
+  --ef-elem-color: var(--ef-elem-physical);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--ef-radius-micro);
+  border: 1px solid color-mix(in srgb, var(--ef-elem-color) 42%, transparent);
+  background-color: color-mix(in srgb, var(--ef-elem-color) 14%, transparent);
+  color: var(--ef-ink-1);
+  font-family: var(--ef-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ef-element-tag::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 1px;
+  background-color: var(--ef-elem-color);
+  flex-shrink: 0;
+}
+
+.ef-element-tag[data-element="heat"] { --ef-elem-color: var(--ef-elem-heat); }
+.ef-element-tag[data-element="electric"] { --ef-elem-color: var(--ef-elem-electric); }
+.ef-element-tag[data-element="cryo"] { --ef-elem-color: var(--ef-elem-cryo); }
+.ef-element-tag[data-element="nature"] { --ef-elem-color: var(--ef-elem-nature); }
+.ef-element-tag[data-element="physical"] { --ef-elem-color: var(--ef-elem-physical); }
+
+/* ---------- 14. Borderless Swiss Data Table (.ef-table-swiss) ---------- */
+
+.ef-table-swiss {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ef-font-sans);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ef-table-swiss thead th {
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--ef-border-strong);
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ef-ink-3);
+}
+
+.ef-table-swiss tbody td {
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--ef-border-subtle);
+  color: var(--ef-ink-1);
+}
+
+.ef-table-swiss tbody tr:hover {
+  background-color: color-mix(in srgb, var(--ef-ink-1) 4%, transparent);
+}
+
+/* ---------- 15. Two-Stage SectionTitle, Tactical Rail & Micro-Cartography ---------- */
+
+.ef-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.ef-section-title__block {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--ef-radius-micro);
+  background-color: var(--ef-bg-4);
+  color: var(--ef-ink-1);
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-0.75rem);
+  transition:
+    clip-path 500ms var(--ef-ease-decel),
+    transform 500ms var(--ef-ease-decel);
+}
+
+.ef-section-title__arrow {
+  display: inline-block;
+  transform: rotate(-45deg);
+  transition: transform 200ms var(--ef-ease-decel) 300ms;
+}
+
+.ef-section-title__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  opacity: 0;
+  transform: translateX(-0.5rem);
+  transition:
+    opacity 320ms var(--ef-ease-decel) 180ms,
+    transform 320ms var(--ef-ease-decel) 180ms;
+}
+
+.ef-section-title__en {
+  font-family: var(--ef-font-ui);
+  font-stretch: var(--ef-wider);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ef-ink-3);
+}
+
+.ef-section-title__cn {
+  font-family: var(--ef-font-ui);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ef-ink-1);
+}
+
+.ef-section-title.is-revealed .ef-section-title__block {
+  clip-path: inset(0 0 0 0);
+  transform: translateX(0);
+}
+
+.ef-section-title.is-revealed .ef-section-title__arrow {
+  transform: rotate(0deg);
+}
+
+.ef-section-title.is-revealed .ef-section-title__text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Collapsible 7.5rem Tactical Navigation Rail helper */
+.ef-rail {
+  width: 4.75rem;
+  background-color: var(--ef-bg-0);
+  color: var(--ef-ink-1);
+  border-right: 1px solid var(--ef-border);
+  box-shadow: var(--ef-shadow-rail);
+  transition: width var(--ef-dur-panel) var(--ef-ease-decel);
+}
+
+.ef-rail.is-expanded {
+  width: 15rem;
+}
+
+/* Staggered 45deg brick-offset halftone dot matrix (points-bg.png) */
+.ef-dot-grid {
+  background-image:
+    radial-gradient(var(--ef-dot-color) 1px, transparent 1px),
+    radial-gradient(var(--ef-dot-color) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* 1px + fiducial crosshair anchor */
+.ef-crosshair {
+  position: relative;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  color: var(--ef-ink-3);
+  pointer-events: none;
+}
+
+.ef-crosshair::before,
+.ef-crosshair::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+}
+
+.ef-crosshair::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.ef-crosshair::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+/* // Domain Breadcrumb Prefix (Saira 125% wider uppercase, 0.14em tracking) */
+.ef-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ef-font-ui);
+  font-stretch: var(--ef-wider);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ef-ink-3);
+}
+
+.ef-breadcrumb::before {
+  content: "//";
+  color: var(--ef-yellow-ink);
+  font-weight: 700;
+}
+
+/* Oversized Ghost Tier / Index Numerals (01, 02, 03) */
+.ef-ghost-num {
+  font-family: var(--ef-font-display);
+  font-weight: 700;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  color: var(--ef-ink-1);
+  opacity: 0.08;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- 16. AIC Orthogonal Tech Tree / Schematic Primitives ---------- */
+
+.ef-schematic-band {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--ef-border);
+  background-color: var(--ef-bg-2);
+  color: var(--ef-ink-1);
+}
+
+.ef-schematic-band--locked {
+  background-color: #212121;
+  color: #bfbfbf;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ef-schematic-node {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ef-border-strong);
+  border-radius: var(--ef-radius-micro);
+  background-color: var(--ef-bg-0);
+  color: var(--ef-ink-1);
+  box-shadow: inset 0 0 0 2px var(--ef-bg-2);
+}
+
+.ef-schematic-node--active {
+  border-color: var(--ef-yellow-cta);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ef-yellow-cta) 30%, transparent);
+}
+
+/* ---------- 17. Engineered Motion States & Keyframes ---------- */
+
+.ef-boot-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--ef-yellow);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.ef-boot-curtain.is-sweeping {
+  animation: ef-boot-wipe var(--ef-dur-boot) var(--ef-ease-boot) forwards;
+}
+
+@keyframes ef-boot-wipe {
+  0% {
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  52% {
+    transform-origin: left center;
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  53% {
+    transform-origin: right center;
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform-origin: right center;
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+/* 3-Pulse CRT Flicker-Lock Ignition ending solid at opacity: 1 */
+@keyframes ef-crt-flicker {
+  0% { opacity: 0; }
+  10% { opacity: 0.5; }
+  13% { opacity: 0; }
+  24% { opacity: 0.55; }
+  28% { opacity: 0; }
+  44% { opacity: 0.6; }
+  49% { opacity: 0.08; }
+  100% { opacity: 1; }
+}
+
+.ef-flicker-lock {
+  opacity: 0;
+}
+
+.ef-flicker-lock.is-igniting {
+  animation: ef-crt-flicker 420ms linear forwards;
+}
+
+.ef-flicker-lock.is-locked {
+  opacity: 1;
+}
+
+/* Scroll-triggered damped reveal (slide + fade) */
+.ef-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--ef-dur-reveal) var(--ef-ease-decel),
+    transform var(--ef-dur-reveal) var(--ef-ease-decel);
+}
+
+.ef-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Horizontal curtain clip-path reveal */
+.ef-wipe-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--ef-dur-panel) var(--ef-ease-wipe);
+}
+
+.ef-wipe-reveal.is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- 18. Strict Reduced-Motion Parity ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ef-boot-curtain {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  .ef-reveal,
+  .ef-flicker-lock,
+  .ef-section-title__text {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ef-wipe-reveal,
+  .ef-section-title__block {
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .ef-section-title__arrow {
+    transform: none !important;
+  }
+}

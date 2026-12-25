@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ef-polarity="light" data-theme="light" data-ef-viewport="desktop" data-ef-os="macos" data-ef-domain="endfield-yellow">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endfield Design System v2.1 — 全场景多端 UI 适配与工艺演示</title>
+  <link rel="stylesheet" href="../assets/endfield.css" />
+  <link rel="stylesheet" href="./demo.css" />
+</head>
+<body class="ef">
+  <!-- Full-Viewport Boot Curtain -->
+  <div id="demo-boot-curtain" class="ef-boot-curtain" aria-hidden="true"></div>
+
+  <!-- Global Context & Adaptation Control Bar -->
+  <header class="ctx-bar" role="banner">
+    <div class="ctx-bar__top">
+      <div class="ctx-brand">
+        <span class="ctx-brand__badge" aria-hidden="true">EF</span>
+        <div class="ctx-brand__meta">
+          <span class="ctx-brand__name">ENDFIELD DESIGN SYSTEM // v2.1</span>
+          <span class="ctx-brand__sub">通用产品全场景适配 · 设备 / 系统 / 昼夜 / 主题色 / 字体 / 动效</span>
+        </div>
+      </div>
+
+      <!-- Animated Gliding Scenario Tabs -->
+      <nav class="ctx-tabs" role="tablist" aria-label="应用场景切换">
+        <span id="ctx-tabs-glider" class="ctx-tabs__glider" aria-hidden="true"></span>
+        <button type="button" class="ctx-tab is-active" role="tab" aria-selected="true" data-scenario-tab="web">
+          <span class="ctx-tab__num">01</span> 产品官网与文档
+        </button>
+        <button type="button" class="ctx-tab" role="tab" aria-selected="false" data-scenario-tab="ops">
+          <span class="ctx-tab__num">02</span> 专业桌面工作台
+        </button>
+        <button type="button" class="ctx-tab" role="tab" aria-selected="false" data-scenario-tab="mobile">
+          <span class="ctx-tab__num">03</span> 移动端与跨端 App
+        </button>
+        <button type="button" class="ctx-tab" role="tab" aria-selected="false" data-scenario-tab="craft">
+          <span class="ctx-tab__num">04</span> 地形 · 字体 · 动效规范
+        </button>
+      </nav>
+    </div>
+
+    <!-- Real-Time Adaptation Variables Strip -->
+    <div class="ctx-vars" aria-label="实时环境变量控制">
+      <div class="ctx-var-group">
+        <span class="ctx-var-label">屏幕</span>
+        <button type="button" class="ctx-pill is-active" data-var-viewport data-val="desktop">Desktop</button>
+        <button type="button" class="ctx-pill" data-var-viewport data-val="tablet">Tablet 820px</button>
+        <button type="button" class="ctx-pill" data-var-viewport data-val="mobile">Mobile 390px</button>
+      </div>
+
+      <div class="ctx-var-group">
+        <span class="ctx-var-label">系统</span>
+        <button type="button" class="ctx-pill is-active" data-var-os data-val="macos">macOS</button>
+        <button type="button" class="ctx-pill" data-var-os data-val="windows">Windows</button>
+        <button type="button" class="ctx-pill" data-var-os data-val="ios">iOS</button>
+        <button type="button" class="ctx-pill" data-var-os data-val="android">Android</button>
+      </div>
+
+      <div class="ctx-var-group">
+        <span class="ctx-var-label">昼夜</span>
+        <button type="button" class="ctx-pill is-active" data-var-polarity data-val="light">白天 Concrete</button>
+        <button type="button" class="ctx-pill" data-var-polarity data-val="dark">黑夜 Charcoal</button>
+      </div>
+
+      <div class="ctx-var-group">
+        <span class="ctx-var-label">软件主题</span>
+        <button type="button" class="ctx-pill is-active" data-var-domain data-val="endfield-yellow"><span class="ctx-swatch" style="background:#FFFA00;"></span>工业黄</button>
+        <button type="button" class="ctx-pill" data-var-domain data-val="editorial-gold"><span class="ctx-swatch" style="background:#FFE36B;"></span>出版暖金</button>
+        <button type="button" class="ctx-pill" data-var-domain data-val="clinical-cyan"><span class="ctx-swatch" style="background:#00D4FF;"></span>云算青蓝</button>
+        <button type="button" class="ctx-pill" data-var-domain data-val="safety-orange"><span class="ctx-swatch" style="background:#FF7A00;"></span>工程橙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Responsive Viewport Stage -->
+  <div class="viewport-frame-outer">
+    <div class="viewport-stage">
+      <div class="viewport-device-bar">
+        <span id="device-bar-label">macOS · Desktop Fluid · LIGHT</span>
+        <span>LIVE ADAPTIVE STAGE</span>
+      </div>
+
+      <!-- ==================================================================
+           SCENARIO 01: Product Marketing & Documentation Web (STRATA CLOUD)
+           ================================================================== -->
+      <section class="scenario-panel is-active" data-scenario-panel="web" aria-label="产品官网与文档站场景">
+        <div class="web-shell">
+          <aside id="web-rail" class="ef-rail web-rail" aria-label="可折叠侧边导航">
+            <div>
+              <button type="button" id="web-rail-toggle" class="ef-btn-icon" title="展开/收起导航栏" aria-label="展开或收起导航">≡</button>
+            </div>
+            <div class="web-rail__nav">
+              <button type="button" class="web-rail__btn is-active"><span class="web-rail__dot"></span><span class="web-rail__text">01 // 平台概览</span></button>
+              <button type="button" class="web-rail__btn" onclick="document.getElementById('web-releases-band').scrollIntoView({behavior:'smooth'})"><span class="web-rail__dot"></span><span class="web-rail__text">02 // 版本日志</span></button>
+            </div>
+            <div><span class="ef-crosshair" style="margin-left:0.85rem;"></span></div>
+          </aside>
+
+          <div>
+            <!-- Band 1: Daylight Concrete Hero + Procedural Mountain Contours -->
+            <div class="web-hero">
+              <div id="hero-terrain-backdrop" class="terrain-backdrop" aria-hidden="true"></div>
+              <div class="stage-container">
+                <div class="web-hero__grid">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                      <span class="ef-breadcrumb">STRATA CLOUD // EDGE COMPUTE PLATFORM</span>
+                      <span class="ef-crosshair"></span>
+                    </div>
+
+                    <div class="ef-section-title" style="margin-top:0.85rem;">
+                      <span class="ef-section-title__block"><span class="ef-section-title__arrow">↗</span></span>
+                      <span class="ef-section-title__text">
+                        <span class="ef-section-title__en">RELEASE 2.4 · GLOBAL ORCHESTRATION</span>
+                        <span class="ef-section-title__cn">边缘计算与实时编排网络</span>
+                      </span>
+                    </div>
+
+                    <h1 class="web-hero__title">
+                      面向全球开发者的<br />低延迟分布式运行基础设施
+                    </h1>
+                    <p class="web-hero__lead">
+                      示例：将终末地范式落地到真实科技/云产品官网。背景采用<strong>连续地质山体模型实时截取的等高线</strong>（绝非同心圆），按钮采用已修正缩进的 <code>2px→6px</code> 左竖条变形三角 CTA，右侧保留 45%+ 开阔呼吸感。
+                    </p>
+
+                    <div class="web-hero__actions">
+                      <button type="button" id="hero-boot-btn" class="ef-btn-morph">
+                        <span class="ef-btn-morph__label">部署首个边缘节点</span>
+                      </button>
+                      <button type="button" id="hero-random-terrain" class="ef-btn-morph ef-btn-morph--yellow">
+                        <span class="ef-btn-morph__label">随机截取山体等高线</span>
+                      </button>
+                      <button type="button" class="ef-btn-back" onclick="document.querySelector('[data-scenario-tab=ops]').click()">
+                        <span>→</span>
+                        <span>打开控制台场景</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Plan Card with Gliding Billing Toggle & Number Roll-Up -->
+                  <div class="ef-card web-plan-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+                      <span class="ef-breadcrumb">PRO CLUSTER PLAN</span>
+                      <div id="billing-switch" class="seg-switch" data-index="0" role="group" aria-label="计费周期切换">
+                        <span class="seg-switch__thumb" aria-hidden="true"></span>
+                        <button type="button" class="seg-switch__btn is-active">按月计费</button>
+                        <button type="button" class="seg-switch__btn">按年 -20%</button>
+                      </div>
+                    </div>
+                    <hr class="ef-tricolor-rule" />
+                    <div class="web-price-row">
+                      <span id="web-price-num" class="web-price-num ef-tabular">¥ 490/月</span>
+                      <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-yellow-ink);font-weight:700;">SLA 99.99%</span>
+                    </div>
+                    <div id="web-price-note" style="font-size:0.8125rem;color:var(--ef-ink-3);">
+                      按月灵活计费 · 随时升降配无锁定期
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;padding-top:0.5rem;border-top:1px solid var(--ef-border-subtle);font-size:0.8125rem;">
+                      <div><span class="ef-font-mono" style="color:var(--ef-ink-3);font-size:0.75rem;">REGIONS</span><br /><strong>18 全球节点</strong></div>
+                      <div><span class="ef-font-mono" style="color:var(--ef-ink-3);font-size:0.75rem;">COLD START</span><br /><strong class="ef-font-mono">&lt; 38 ms</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Band 2: Dark Slate Alternating Section + Slide-Over Drawer Cards -->
+            <div id="web-releases-band" class="web-band-dark ef-surface-dark">
+              <div class="stage-container">
+                <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;">
+                  <div class="ef-section-title">
+                    <span class="ef-section-title__block"><span class="ef-section-title__arrow">↗</span></span>
+                    <span class="ef-section-title__text">
+                      <span class="ef-section-title__en">CHANGELOG &amp; ARCHITECTURE NOTES</span>
+                      <span class="ef-section-title__cn">版本更新日志（点击卡片体验阻尼抽屉）</span>
+                    </span>
+                  </div>
+                  <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">ALTERNATING DARK BAND · 0 CHAMFERS</span>
+                </div>
+                <div id="web-release-grid" class="web-release-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCENARIO 02: Desktop Pro Workspace (KINETIC OPS CONSOLE)
+           ================================================================== -->
+      <section class="scenario-panel" data-scenario-panel="ops" aria-label="专业桌面工作台场景">
+        <div class="ops-shell">
+          <div class="ops-topbar">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <span class="ef-breadcrumb" style="color:#bfbfbf;">KINETIC OPS // WORKSPACE</span>
+              <strong style="font-size:0.95rem;">实时数据管道与服务控制台</strong>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <button type="button" id="ops-cmdk-btn" class="ops-search-trigger">
+                <span>快速命令面板…</span>
+                <span class="ef-keycap os-keycap-only" data-os-cmd>⌘K</span>
+              </button>
+              <span class="ef-badge-diamond" title="1 条待审变更"></span>
+            </div>
+          </div>
+
+          <div class="ops-body">
+            <!-- Left: Daylight Concrete Workspace Canvas -->
+            <div class="ops-canvas ef-dot-grid">
+              <div id="ops-terrain-backdrop" class="terrain-backdrop" aria-hidden="true"></div>
+
+              <div class="ops-kpi-row">
+                <div class="ef-card ops-kpi">
+                  <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">THROUGHPUT</span>
+                  <div id="ops-kpi-qps" class="ops-kpi__val ef-tabular">4,280 req/s</div>
+                  <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-status-success-ink);">+12.4% vs 1h</span>
+                </div>
+                <div class="ef-card ops-kpi">
+                  <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">GLOBAL P99</span>
+                  <div class="ops-kpi__val ef-tabular">14.6 ms</div>
+                  <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-yellow-ink);">WITHIN SLO</span>
+                </div>
+                <div class="ef-card ops-kpi">
+                  <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">ACTIVE CLUSTERS</span>
+                  <div class="ops-kpi__val ef-tabular">18 / 18</div>
+                  <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">AP · EU · US</span>
+                </div>
+              </div>
+
+              <!-- Orthogonal Pipeline with Dynamic [ ] Reticle -->
+              <div class="ef-card ops-pipeline">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+                  <span class="ef-breadcrumb">ORTHOGONAL PIPELINE · CLICK NODE TO INSPECT</span>
+                  <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">90° CONNECTORS</span>
+                </div>
+                <div class="ops-pipeline__track">
+                  <button type="button" class="ef-schematic-node ops-node ef-reticle-brackets ef-schematic-node--active" data-ops-node="ingest">
+                    <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-yellow-ink);">01 // INGEST</span>
+                    <strong>边缘采集网关</strong>
+                  </button>
+                  <span class="ops-wire is-live" aria-hidden="true"></span>
+                  <button type="button" class="ef-schematic-node ops-node" data-ops-node="transform">
+                    <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">02 // STREAM</span>
+                    <strong>流式转换引擎</strong>
+                  </button>
+                  <span class="ops-wire is-live" aria-hidden="true"></span>
+                  <button type="button" class="ef-schematic-node ops-node" data-ops-node="store">
+                    <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">03 // TSDB</span>
+                    <strong>列式时序存储</strong>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Filterable Borderless Swiss Table with Staggered Re-Entry -->
+              <div class="ef-card ops-table-card">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.85rem 1rem;border-bottom:1px solid var(--ef-border-subtle);">
+                  <strong style="font-size:0.875rem;">微服务运行列表（筛选触发错峰入场动效）</strong>
+                  <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                    <button type="button" class="ctx-pill is-active" data-ops-env="all">全部环境</button>
+                    <button type="button" class="ctx-pill" data-ops-env="prod">PROD</button>
+                    <button type="button" class="ctx-pill" data-ops-env="staging">STAGING</button>
+                    <button type="button" class="ctx-pill" data-ops-env="canary">CANARY</button>
+                  </div>
+                </div>
+                <table class="ef-table-swiss">
+                  <thead>
+                    <tr class="ef-surface-stripe">
+                      <th>ID</th>
+                      <th>服务名称</th>
+                      <th>环境</th>
+                      <th>P99 延迟</th>
+                      <th>吞吐量</th>
+                      <th>可用率</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ops-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: Dark Charcoal Inspector Pane + Double-Ring Pill Confirm CTA -->
+            <aside class="ops-inspector" aria-label="节点属性检查器">
+              <div>
+                <div style="padding-bottom:0.9rem;border-bottom:1px solid rgba(255,255,255,0.12);">
+                  <div id="ops-ins-zone" class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-yellow);">ap-east-1 // EDGE</div>
+                  <h3 id="ops-ins-name" style="margin:0.35rem 0 0.45rem;font-size:1.25rem;">边缘采集网关 · INGEST-01</h3>
+                  <span id="ops-ins-status" class="ef-keycap">HEALTHY</span>
+                </div>
+
+                <div style="margin:1.25rem 0;display:flex;flex-direction:column;gap:0.9rem;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-family:var(--ef-os-mono);font-size:0.75rem;">
+                      <span style="color:#bfbfbf;">CPU LOAD</span><span id="ops-ins-cpu-val">42%</span>
+                    </div>
+                    <div class="ops-meter-bar"><div id="ops-ins-cpu-bar" class="ops-meter-bar__fill" style="width:42%;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-family:var(--ef-os-mono);font-size:0.75rem;">
+                      <span style="color:#bfbfbf;">MEMORY</span><span id="ops-ins-mem-val">58%</span>
+                    </div>
+                    <div class="ops-meter-bar"><div id="ops-ins-mem-bar" class="ops-meter-bar__fill" style="width:58%;"></div></div>
+                  </div>
+                </div>
+
+                <div class="ef-surface-stripe" style="padding:0.9rem;border-radius:2px;border:1px solid rgba(255,255,255,0.12);background-color:#212121;">
+                  <p id="ops-ins-summary" style="margin:0;font-size:0.8125rem;line-height:1.6;color:#d6d6d6;"></p>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem;">
+                <button type="button" id="ops-deploy-btn" class="ef-btn-pill ef-btn-pill--yellow">
+                  <span class="ef-pill-track" aria-hidden="true"></span>
+                  <span>应用并滚动发布</span>
+                </button>
+                <div class="ef-font-mono" style="font-size:0.75rem;color:#8c8c8c;text-align:right;">
+                  双环胶囊严控最大宽度 (≤248px) · 点击触发 CRT 闪锁通知
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="ops-footer">
+            <span class="os-keycap-only">快捷键随系统自动切换：<span class="ef-keycap" data-os-cmd>⌘K</span> 打开命令面板 · <span class="ef-keycap">ESC</span> 关闭浮层</span>
+            <span>混合双极架构：深炭外壳 (#171717) + 白天混凝土主画布 (#F2F2F2)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCENARIO 03: Mobile & Cross-Device App (FIELDLOG)
+           ================================================================== -->
+      <section class="scenario-panel" data-scenario-panel="mobile" aria-label="移动端与跨端应用场景">
+        <div class="mobile-showcase">
+          <div class="stage-container">
+            <div class="mobile-layout">
+              <!-- Left: Mobile Adaptation Rules & Tactile Controls -->
+              <div class="mobile-spec-panel">
+                <div class="ef-section-title">
+                  <span class="ef-section-title__block"><span class="ef-section-title__arrow">↗</span></span>
+                  <span class="ef-section-title__text">
+                    <span class="ef-section-title__en">MOBILE &amp; TOUCH ADAPTATION</span>
+                    <span class="ef-section-title__cn">移动端与小屏触控如何演绎终末地范式</span>
+                  </span>
+                </div>
+
+                <p style="margin:0;font-size:0.9375rem;line-height:1.65;color:var(--ef-ink-3);">
+                  当终末地设计语言迁移到 iOS / Android 手机端时，绝不是把桌面端强行等比缩小，而是进行 4 项系统性形态转换：
+                </p>
+
+                <div class="ef-card" style="padding:1.25rem;display:flex;flex-direction:column;gap:0.9rem;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>1. 导航收敛：垂直侧栏 → 底部磨砂胶囊 Dock</strong>
+                    <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-yellow-ink);">≥ 44px 触控区</span>
+                  </div>
+                  <p style="margin:0;font-size:0.8125rem;color:var(--ef-ink-3);line-height:1.6;">
+                    保留官网分页器与游戏内双环胶囊的几何基因，在屏幕底部以 <code>9999px</code> 磨砂胶囊浮岛承载一级导航，切换时高亮滑块以 <code>cubic-bezier(0.35, 0, 0.25, 1)</code> 阻尼滑移。
+                  </p>
+                  <hr style="border:0;border-top:1px solid var(--ef-border-subtle);margin:0;" />
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>2. 浮层转化：右侧抽屉 → 底部拉起 Bottom Sheet</strong>
+                    <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">320ms DECEL</span>
+                  </div>
+                  <p style="margin:0;font-size:0.8125rem;color:var(--ef-ink-3);line-height:1.6;">
+                    点击右侧手机中的任意记录，观察底部面板沿主阻尼曲线滑出，顶部配有 <code>2px</code> 品牌强调色锁边线与模糊遮罩。
+                  </p>
+                  <hr style="border:0;border-top:1px solid var(--ef-border-subtle);margin:0;" />
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>3. 字体与纹样降噪：中文正文 ≥ 15px / 行高 1.6</strong>
+                    <span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">MOTIF ≤ 1</span>
+                  </div>
+                  <p style="margin:0;font-size:0.8125rem;color:var(--ef-ink-3);line-height:1.6;">
+                    移动端取消桌面端键帽提示，将等高线仅限定在顶部摘要卡片内以 6% 极淡透明度呈现，保证小屏阅读零干扰。
+                  </p>
+                </div>
+
+                <!-- Interactive Industrial Toggle Switches -->
+                <div class="ef-card" style="padding:1.25rem;display:flex;flex-direction:column;gap:0.85rem;">
+                  <span class="ef-breadcrumb">TOUCH CONTROLS &amp; FEEDBACK</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <div>
+                      <strong style="font-size:0.875rem;">自动同步边缘节点账单</strong>
+                      <div style="font-size:0.75rem;color:var(--ef-ink-3);">切换体验阻尼拨动反馈与通知点火</div>
+                    </div>
+                    <button type="button" class="ef-switch" role="switch" aria-checked="true" data-switch-label="账单自动同步"></button>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <div>
+                      <strong style="font-size:0.875rem;">弱网低频动效节能模式</strong>
+                      <div style="font-size:0.75rem;color:var(--ef-ink-3);">在移动设备上优先保留状态切换即时响应</div>
+                    </div>
+                    <button type="button" class="ef-switch" role="switch" aria-checked="false" data-switch-label="低频动效模式"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Interactive Live Mobile App Simulator -->
+              <div class="phone-shell" aria-label="移动端真实交互模拟器">
+                <div class="phone-statusbar">
+                  <span>09:41</span>
+                  <span>5G · 98%</span>
+                </div>
+
+                <div class="phone-header">
+                  <div id="phone-terrain-backdrop" class="terrain-backdrop" aria-hidden="true"></div>
+                  <div style="position:relative;z-index:2;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <span class="ef-breadcrumb">FIELDLOG // MOBILE</span>
+                      <span class="ef-badge-diamond"></span>
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--ef-ink-3);margin-top:0.55rem;">本月基础设施与设备净支出</div>
+                    <div class="ef-font-mono ef-tabular" style="font-size:1.85rem;font-weight:700;margin:0.15rem 0 0.5rem;">¥ 7,680.00</div>
+                    <hr class="ef-tricolor-rule" />
+                  </div>
+                </div>
+
+                <div class="phone-body">
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;color:var(--ef-ink-3);">
+                    <span>最近动态（点击任意项拉起 Bottom Sheet）</span>
+                    <span class="ef-font-mono">TAP ITEM</span>
+                  </div>
+                  <div id="phone-record-list" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+                </div>
+
+                <!-- Frosted Capsule Dock with Animated Glider -->
+                <div class="phone-dock-wrap">
+                  <div id="phone-dock" class="phone-dock" data-index="0" role="tablist">
+                    <span class="phone-dock__glider" aria-hidden="true"></span>
+                    <button type="button" class="phone-dock__btn is-active" data-phone-tab="all">全部动态</button>
+                    <button type="button" class="phone-dock__btn" data-phone-tab="infra">云账单</button>
+                    <button type="button" class="phone-dock__btn" data-phone-tab="device">硬件巡检</button>
+                  </div>
+                </div>
+
+                <!-- Animated Bottom Sheet Drawer -->
+                <div id="phone-sheet-backdrop" class="phone-sheet-backdrop"></div>
+                <div id="phone-sheet" class="phone-sheet" role="dialog" aria-label="记录详情">
+                  <div style="width:2.5rem;height:4px;border-radius:999px;background:var(--ef-border-strong);margin:0 auto 0.9rem;"></div>
+                  <div class="ef-breadcrumb">DETAIL SHEET</div>
+                  <h3 id="sheet-title" style="margin:0.4rem 0 0.25rem;font-size:1.1rem;">记录标题</h3>
+                  <div id="sheet-meta" style="font-size:0.8125rem;color:var(--ef-ink-3);margin-bottom:0.9rem;"></div>
+                  <div class="ef-surface-stripe" style="padding:0.85rem;border-radius:3px;background:var(--ef-bg-2);border:1px solid var(--ef-border-subtle);display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <span style="font-size:0.8125rem;color:var(--ef-ink-3);">核验数值</span>
+                    <strong id="sheet-amount" class="ef-font-mono" style="font-size:1.15rem;"></strong>
+                  </div>
+                  <div style="display:flex;justify-content:center;">
+                    <button type="button" id="sheet-close-btn" class="ef-btn-pill ef-btn-pill--yellow">
+                      <span class="ef-pill-track"></span>
+                      <span>确认并收起面板</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SCENARIO 04: Terrain DEM Studio, Bilingual Typography & Motion Spec
+           ================================================================== -->
+      <section class="scenario-panel" data-scenario-panel="craft" aria-label="地形、字体与动效工艺规范">
+        <div class="craft-stage">
+          <div class="stage-container">
+            <!-- PART A: Procedural Geological Mountain DEM Cropper -->
+            <div class="craft-block">
+              <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;">
+                <div class="ef-section-title">
+                  <span class="ef-section-title__block"><span class="ef-section-title__arrow">↗</span></span>
+                  <span class="ef-section-title__text">
+                    <span class="ef-section-title__en">PROCEDURAL GEOLOGICAL MOUNTAIN DEM (~3 KB)</span>
+                    <span class="ef-section-title__cn">真实山体模型随机截取（彻底告别同心圆）</span>
+                  </span>
+                </div>
+                <button type="button" id="lab-random-terrain" class="ef-btn-morph ef-btn-morph--yellow">
+                  <span class="ef-btn-morph__label">随机截取山体区域</span>
+                </button>
+              </div>
+
+              <div class="craft-grid-2">
+                <div class="ef-card" style="padding:1.25rem;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem;">
+                    <span class="ef-breadcrumb">LIVE MARCHING SQUARES CROP</span>
+                    <span id="terrain-studio-coords" class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-yellow-ink);font-weight:700;"></span>
+                  </div>
+                  <div id="terrain-studio-canvas" class="terrain-studio-canvas"></div>
+                  <div class="terrain-controls">
+                    <label class="terrain-slider-label">
+                      <span>CROP X 经度平移</span>
+                      <input id="sl-crop-x" type="range" min="0" max="15" step="0.1" value="3.15" />
+                    </label>
+                    <label class="terrain-slider-label">
+                      <span>CROP Y 纬度平移</span>
+                      <input id="sl-crop-y" type="range" min="0" max="15" step="0.1" value="2.25" />
+                    </label>
+                    <label class="terrain-slider-label">
+                      <span>ZOOM 截取尺度</span>
+                      <input id="sl-crop-zoom" type="range" min="1.2" max="4.0" step="0.05" value="2.35" />
+                    </label>
+                    <label class="terrain-slider-label">
+                      <span>LEVELS 等高线密度</span>
+                      <input id="sl-crop-levels" type="range" min="6" max="16" step="1" value="11" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="ef-card" style="padding:1.35rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+                  <div>
+                    <span class="ef-breadcrumb">HOW IT SOLVES FILE SIZE &amp; REALISM</span>
+                    <h3 style="margin:0.5rem 0 0.75rem;font-size:1.1rem;">为什么无需存几十 MB 山体网格也能随机截取？</h3>
+                    <p style="margin:0 0 0.85rem;font-size:0.875rem;line-height:1.65;color:var(--ef-ink-3);">
+                      传统方案存一张高精 DEM 栅格动辄数 MB；我们将<strong>连续虚拟山脉数学场</strong>（5 阶梯度 fBm + 脊状分形 <code>1-|n|</code> + 两级域翘曲 Domain Warping）封装在仅 <strong>~3 KB</strong> 的 <code>terrain-engine.js</code> 中：
+                    </p>
+                    <ul style="margin:0;padding-left:1.1rem;font-size:0.8125rem;line-height:1.75;color:var(--ef-ink-2);">
+                      <li><strong>真实不规则山脊与冲沟</strong>：域翘曲天然生成非对称山脊、鞍部、河谷凹陷与不规则闭合峰环，完全消除同心圆感。</li>
+                      <li><strong>无限随机裁切</strong>：任意页面只要传入不同的 <code>(cropX, cropY, zoom)</code>，就能在 &lt;8ms 内切出独一无二的测绘图幅。</li>
+                      <li><strong>计曲线 / 首曲线分级</strong>：每 4 级高程自动加粗为主等高线（计曲线）并可叠加 <code>+545m</code> 微型高程标。</li>
+                    </ul>
+                  </div>
+                  <div class="ef-surface-stripe" style="padding:0.85rem 1rem;border-radius:3px;background:var(--ef-bg-2);border:1px solid var(--ef-border-subtle);font-family:var(--ef-os-mono);font-size:0.75rem;">
+                    ENGINE SIZE: ~3.2 KB · ZERO EXTERNAL ASSETS · CLOSED + CLIPPED NATURAL EDGES
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PART B: Bilingual CN/EN Typography & Saira Width-Axis Matrix -->
+            <div class="craft-block">
+              <div class="ef-section-title" style="margin-bottom:1.25rem;">
+                <span class="ef-section-title__block"><span class="ef-section-title__arrow">↗</span></span>
+                <span class="ef-section-title__text">
+                  <span class="ef-section-title__en">SAIRA WIDE-AXIS (112% / 125%) + CJK TYPOGRAPHY</span>
+                  <span class="ef-section-title__cn">回归 1.0 Saira 可变宽体约束 × 官方 HarmonyOS / 思源黑体</span>
+                </span>
+              </div>
+
+              <div class="ef-card" style="padding:1.35rem;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;padding-bottom:1rem;border-bottom:1px solid var(--ef-border);">
+                  <div>
+                    <div class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-yellow-ink);font-weight:700;">ACTIVE OS FONT STACK (REAL SAIRA WOFF2 LOADED)</div>
+                    <div id="typo-os-stack" class="ef-font-mono" style="font-size:0.8125rem;margin-top:0.2rem;"></div>
+                  </div>
+                  <div id="typo-os-note" style="max-width:34rem;font-size:0.8125rem;color:var(--ef-ink-3);line-height:1.55;"></div>
+                </div>
+
+                <div class="type-specimen-row">
+                  <div class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">01 / 字标与大编号<br />Saira 800 · 125% wider</div>
+                  <div style="font-family:var(--ef-os-ui);font-stretch:125%;font-size:2.1rem;font-weight:800;letter-spacing:-0.02em;line-height:0.95;text-transform:uppercase;">
+                    STRATA CLOUD // 01 — 2026
+                  </div>
+                </div>
+
+                <div class="type-specimen-row">
+                  <div class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">02 / 英文眉标与小标签<br />Saira 600 · 125% · +0.14em</div>
+                  <div style="font-family:var(--ef-os-ui);font-stretch:125%;font-size:0.875rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ef-ink-2);">
+                    // NOVECENTO WIDE → SAIRA VARIABLE (WDTH 125%) · ALL-CAPS MICRO LABEL
+                  </div>
+                </div>
+
+                <div class="type-specimen-row">
+                  <div class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">03 / 字段与等宽数值<br />Saira 700 · 112% · tabular</div>
+                  <div style="font-family:var(--ef-os-ui);font-stretch:112%;font-variant-numeric:tabular-nums lining-nums;font-size:1.45rem;font-weight:700;letter-spacing:0.02em;">
+                    01 / 18 · ¥ 4,280.50 · 99.98% · 2026.12.25 · 14.6 ms
+                  </div>
+                </div>
+
+                <div class="type-specimen-row">
+                  <div class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">04 / 中文界面主标<br />UI 700 · 零多余字距</div>
+                  <div style="font-family:var(--ef-os-ui);font-size:1.55rem;font-weight:700;line-height:1.25;">
+                    精密工业秩序：英文宽体几何，中文干净黑体
+                  </div>
+                </div>
+
+                <div class="type-specimen-row" style="border-bottom:0;padding-bottom:0;">
+                  <div class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">05 / 正文与代码分离<br />Text 400 · Code Mono</div>
+                  <div style="font-family:var(--ef-os-text);font-size:0.9375rem;line-height:1.7;color:var(--ef-ink-2);">
+                    官网一线实测为 <code>HarmonyOS Sans SC</code>（中文/UI）配商用宽体 <code>Novecento Sans Wide</code> / <code>Gilroy</code> / <code>HG DIN</code>。开源落地完整继承 1.0 最优解：以 <strong>Saira 可变字体（SIL OFL 1.1，`wdth` 112%/125%）</strong> 置于字体链首位承担一切英文、编号、字段与等宽数字，中文落到 <strong>HarmonyOS Sans SC / Noto Sans SC</strong>（正文 400、不加字距），等宽代码体仅留给真正的 <code>code</code> 片段。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PART C: Fixed Button Alignment Proof & Mechanical Motion Curves -->
+            <div class="craft-block" style="margin-bottom:0;">
+              <div class="ef-section-title" style="margin-bottom:1.25rem;">
+                <span class="ef-section-title__block"><span class="ef-section-title__arrow">↗</span></span>
+                <span class="ef-section-title__text">
+                  <span class="ef-section-title__en">BUTTON INDENT FIX &amp; MECHANICAL MOTION SPEC</span>
+                  <span class="ef-section-title__cn">按钮标识符缩进精修与机械阻尼曲线验证</span>
+                </span>
+              </div>
+
+              <div class="craft-grid-2">
+                <div class="ef-card" style="padding:1.35rem;display:flex;flex-direction:column;gap:1rem;">
+                  <strong>已修正：.ef-btn-morph 静息 &amp; 悬停双向对称缩进</strong>
+                  <p style="margin:0;font-size:0.8125rem;color:var(--ef-ink-3);line-height:1.6;">
+                    静息态左外距 <code>14px</code>、竖条至首字间距 <code>11.5px</code>；悬停变形为三角后仅右移 <code>+0.22rem</code>、文案同步右移 <code>+0.45rem</code>，保持 <strong>10px 恒定呼吸间隙</strong>且与右内边距完全对称，绝不顶字。悬停下方按钮实测：
+                  </p>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+                    <button type="button" class="ef-btn-morph"><span class="ef-btn-morph__label">深炭主按钮 Hover 实测</span></button>
+                    <button type="button" class="ef-btn-morph ef-btn-morph--yellow"><span class="ef-btn-morph__label">强调色主按钮</span></button>
+                    <button type="button" class="ef-btn-morph ef-btn-morph--light"><span class="ef-btn-morph__label">浅底主按钮</span></button>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.65rem;padding-top:0.5rem;border-top:1px solid var(--ef-border-subtle);">
+                    <button type="button" id="lab-btn-curtain" class="ctx-pill">重播黄幕扫屏</button>
+                    <button type="button" id="lab-btn-title" class="ctx-pill">重播标题二段回正</button>
+                  </div>
+                  <div style="padding:0.75rem;border-radius:3px;background:var(--ef-bg-2);border:1px solid var(--ef-border-subtle);">
+                    <div id="lab-section-title" class="ef-section-title is-revealed">
+                      <span class="ef-section-title__block"><span class="ef-section-title__arrow">↗</span></span>
+                      <span class="ef-section-title__text">
+                        <span class="ef-section-title__en">STAGE 1 SLIDE → STAGE 2 SNAP (-45° → 0°)</span>
+                        <span class="ef-section-title__cn" style="font-size:1.05rem;">机械两段式章节揭幕</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ef-card" style="padding:1.35rem;display:flex;flex-direction:column;gap:0.75rem;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>全站非弹性阻尼曲线对比</strong>
+                    <button type="button" id="lab-btn-race" class="ctx-pill is-active">▶ 运行对比</button>
+                  </div>
+                  <div class="curve-lane"><div class="curve-lane__meta"><span>✓ primaryDecel (抽屉 / 卡片 / 按钮)</span><span>(0.22, 1, 0.36, 1)</span></div><div class="curve-track"><div id="runner-decel" class="curve-runner"></div></div></div>
+                  <div class="curve-lane"><div class="curve-lane__meta"><span>✓ uiSnap (Tab 滑块 / 开关 / 微反馈)</span><span>(0.35, 0, 0.25, 1)</span></div><div class="curve-track"><div id="runner-snap" class="curve-runner"></div></div></div>
+                  <div class="curve-lane"><div class="curve-lane__meta"><span>✓ heroScale (命令面板 / 模态框落定)</span><span>(0.16, 1, 0.3, 1)</span></div><div class="curve-track"><div id="runner-hero" class="curve-runner"></div></div></div>
+                  <div class="curve-lane"><div class="curve-lane__meta"><span>✓ curtainWipe (幕布 / 整屏转场)</span><span>(0.78, 0.14, 0.15, 0.86)</span></div><div class="curve-track"><div id="runner-wipe" class="curve-runner"></div></div></div>
+                  <div class="curve-lane" style="margin-bottom:0;"><div class="curve-lane__meta"><span style="color:var(--ef-status-error-ink);">✕ 禁用弹性过冲 (Bouncy Spring)</span><span>(0.34, 1.56, 0.64, 1)</span></div><div class="curve-track"><div id="runner-bad" class="curve-runner curve-runner--bad"></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Global Frosted Overlay Scrim -->
+  <div id="ef-modal-scrim" class="ef-modal-scrim"></div>
+
+  <!-- Interactive Slide-Over Detail Drawer (Scenario 01) -->
+  <aside id="ef-drawer" class="ef-drawer" role="dialog" aria-label="更新详情抽屉">
+    <div class="ef-surface-stripe" style="padding:1.15rem 1.25rem;background-color:#191919;color:#ffffff;display:flex;justify-content:space-between;align-items:center;">
+      <span id="drawer-tag" class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-yellow);">v2.4.0</span>
+      <button type="button" id="drawer-close" class="ef-btn-icon ef-btn-icon--close" aria-label="关闭抽屉"><span class="ef-icon-glyph">×</span></button>
+    </div>
+    <div style="padding:1.5rem 1.35rem;flex:1;overflow-y:auto;">
+      <h3 id="drawer-title" style="margin:0 0 0.85rem;font-size:1.25rem;line-height:1.35;"></h3>
+      <p id="drawer-body" style="margin:0;font-size:0.9375rem;line-height:1.7;color:var(--ef-ink-2);"></p>
+    </div>
+    <div style="padding:1rem 1.35rem;border-top:1px solid var(--ef-border);">
+      <button type="button" class="ef-btn-morph ef-btn-morph--yellow" style="width:100%;" onclick="document.getElementById('drawer-close').click()">
+        <span class="ef-btn-morph__label">阅读完毕 · 收起抽屉</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Interactive Command Palette (Scenario 02: ⌘K / Ctrl+K) -->
+  <div id="ef-cmdk" class="ef-cmdk" role="dialog" aria-label="快速命令面板">
+    <input id="ef-cmdk-input" class="ef-cmdk__input" type="text" placeholder="选择快捷操作（体验 heroScale 面板落定动效）…" readonly />
+    <button type="button" class="ef-cmdk__item" data-cmdk-action="crop"><span>随机截取新的山体等高线切片</span><span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">TERRAIN</span></button>
+    <button type="button" class="ef-cmdk__item" data-cmdk-action="dark"><span>切换为黑夜深炭模式 (Dark Charcoal)</span><span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">POLARITY</span></button>
+    <button type="button" class="ef-cmdk__item" data-cmdk-action="light"><span>切换为白天混凝土模式 (Light Concrete)</span><span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">POLARITY</span></button>
+    <button type="button" class="ef-cmdk__item" data-cmdk-action="mobile"><span>切换为 390px 手机端视口预览</span><span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">VIEWPORT</span></button>
+    <button type="button" class="ef-cmdk__item" data-cmdk-action="desktop" style="border-bottom:0;"><span>恢复 Desktop 宽屏视口</span><span class="ef-font-mono" style="font-size:0.75rem;color:var(--ef-ink-3);">VIEWPORT</span></button>
+  </div>
+
+  <!-- Global CRT Flicker-Lock Toast -->
+  <div id="ef-toast" class="ef-toast" role="status" aria-live="polite">
+    <span class="ef-badge-diamond" aria-hidden="true"></span>
+    <span id="ef-toast-msg">READY</span>
+  </div>
+
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

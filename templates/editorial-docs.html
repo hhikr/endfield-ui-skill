@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ef-polarity="light" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endfield v2.0 Starter — High-Key White Editorial &amp; Docs</title>
+  <link rel="stylesheet" href="../assets/endfield.css" />
+  <style>
+    .doc-shell { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 3rem; position: relative; }
+    .doc-toc { position: sticky; top: 2rem; align-self: start; border-left: 1px solid var(--ef-border); padding-left: 1rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.875rem; }
+    .doc-toc a { color: var(--ef-ink-3); text-decoration: none; }
+    .doc-toc a.is-active { color: var(--ef-ink-1); font-weight: 600; }
+    .doc-article { background: var(--ef-bg-0); border: 1px solid var(--ef-border); border-radius: 4px; padding: 2.25rem; position: relative; overflow: hidden; }
+    .doc-article p { font-size: 0.9375rem; line-height: 1.75; color: var(--ef-ink-2); }
+    @media (max-width: 820px) { .doc-shell { grid-template-columns: 1fr; gap: 1.5rem; } .doc-toc { position: static; } }
+  </style>
+</head>
+<body class="ef" style="background:var(--ef-bg-1);">
+  <div class="doc-shell">
+    <aside class="doc-toc">
+      <span class="ef-breadcrumb">DOCS // GUIDE</span>
+      <a href="#intro" class="is-active">01 架构总览</a>
+      <a href="#spec">02 接口约束</a>
+    </aside>
+    <article class="doc-article" id="intro">
+      <div id="doc-terrain" style="position:absolute;top:0;right:0;width:320px;height:220px;pointer-events:none;color:var(--ef-ink-1);" aria-hidden="true"></div>
+      <span class="ef-breadcrumb">DOCUMENTATION // V2.0</span>
+      <h1 style="margin:0.65rem 0 1.2rem;font-size:2rem;line-height:1.25;">高调白长文与技术文档骨架</h1>
+      <p>正文保持 400 字重、正常字距与 1.75 舒适行高，西文编号与技术参数由 Saira 112% + tabular-nums 清晰区隔，让阅读体验清爽且富有秩序感。</p>
+      <div style="margin:1.5rem 0;overflow-x:auto;">
+        <table class="ef-table-swiss" id="spec">
+          <thead><tr class="ef-surface-stripe"><th>参数</th><th>类型</th><th>默认值</th></tr></thead>
+          <tbody>
+            <tr><td><code>timeoutMs</code></td><td class="ef-wide">NUMBER</td><td class="ef-wide">3000 ms</td></tr>
+            <tr><td><code>retryPolicy</code></td><td class="ef-wide">ENUM</td><td class="ef-wide">EXPONENTIAL</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+  <script type="module">
+    import { createMountainModel, renderMountainCropSvg } from '../assets/contours/terrain-engine.js';
+    const m = createMountainModel(2030);
+    document.getElementById('doc-terrain').innerHTML = renderMountainCropSvg(m, { width: 320, height: 220, cropX: 4.5, cropY: 1.8, zoom: 2.5, levels: 8, minorOpacity: 0.05, majorOpacity: 0.1 });
+  </script>
+</body>
+</html>
