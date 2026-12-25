@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ef-polarity="light" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Endfield v2.0 Starter — Mobile App &amp; Bottom Sheet</title>
+  <link rel="stylesheet" href="../assets/endfield.css" />
+  <style>
+    .m-shell { max-width: 430px; margin: 0 auto; min-height: 100dvh; background: var(--ef-bg-2); display: flex; flex-direction: column; padding-bottom: 5.5rem; position: relative; }
+    .m-hero { position: relative; overflow: hidden; padding: 1.5rem 1.25rem 1.35rem; background: var(--ef-bg-0); border-bottom: 1px solid var(--ef-border); }
+    .m-terrain { position: absolute; inset: 0; pointer-events: none; color: var(--ef-ink-1); }
+    .m-hero__inner { position: relative; z-index: 2; }
+    .m-list { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .m-item { padding: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.9375rem; }
+    .m-dock { position: fixed; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(calc(100% - 2rem), 372px); padding: 0.35rem; border-radius: 9999px; background: color-mix(in srgb, var(--ef-bg-0) 84%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--ef-border); box-shadow: 0 10px 26px rgba(0,0,0,0.12); display: grid; grid-template-columns: repeat(3, 1fr); }
+    .m-dock button { min-height: 44px; border: 0; background: transparent; border-radius: 9999px; font: inherit; font-weight: 600; color: var(--ef-ink-3); cursor: pointer; transition: background 220ms var(--ef-ease-snap), color 220ms var(--ef-ease-snap); }
+    .m-dock button[aria-selected="true"] { background: var(--ef-ink-1); color: var(--ef-bg-0); }
+    .m-sheet-backdrop { position: fixed; inset: 0; background: rgba(16,16,16,0.45); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 240ms var(--ef-ease-decel); z-index: 30; }
+    .m-sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .m-sheet { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 104%); width: min(100%, 430px); background: var(--ef-bg-0); border-radius: 12px 12px 0 0; border-top: 2px solid var(--ef-yellow); padding: 1.25rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); transition: transform 320ms var(--ef-ease-decel); z-index: 31; }
+    .m-sheet.is-open { transform: translate(-50%, 0); }
+  </style>
+</head>
+<body class="ef">
+  <div class="m-shell">
+    <header class="m-hero">
+      <div id="m-terrain" class="m-terrain" aria-hidden="true"></div>
+      <div class="m-hero__inner">
+        <span class="ef-breadcrumb">MOBILE // DEVICE OVERVIEW</span>
+        <h1 style="margin:0.45rem 0 0.35rem;font-size:1.5rem;line-height:1.25;">移动端轻控面板骨架</h1>
+        <p style="margin:0;font-size:0.9375rem;color:var(--ef-ink-3);line-height:1.6;">15px 中文正文、底部磨砂胶囊 Dock、Bottom Sheet 抽屉与居中紧凑双环确认按钮。</p>
+      </div>
+    </header>
+    <main class="m-list">
+      <div class="ef-card m-item">
+        <div>
+          <div style="font-weight:600;">客厅储能逆变器</div>
+          <div class="ef-wide" style="font-size:0.8125rem;color:var(--ef-yellow-ink);">2.4 kW · ECO MODE</div>
+        </div>
+        <button type="button" class="ef-btn-icon" id="open-sheet" aria-label="展开控制抽屉">→</button>
+      </div>
+    </main>
+    <nav class="m-dock" role="tablist" aria-label="底部导航">
+      <button type="button" role="tab" aria-selected="true">概览</button>
+      <button type="button" role="tab" aria-selected="false">能耗</button>
+      <button type="button" role="tab" aria-selected="false">设置</button>
+    </nav>
+    <div class="m-sheet-backdrop" id="sheet-bg"></div>
+    <section class="m-sheet" id="sheet" aria-label="快速控制">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <span class="ef-breadcrumb">QUICK CONTROL</span>
+        <button type="button" class="ef-btn-icon" id="close-sheet" aria-label="关闭">✕</button>
+      </div>
+      <p style="margin:0 0 1.25rem;font-size:0.9375rem;color:var(--ef-ink-3);line-height:1.6;">确认切换至离峰谷电储模式，预计今日节省 18% 电费。</p>
+      <div style="display:flex;justify-content:center;">
+        <button type="button" class="ef-btn-pill ef-btn-pill--yellow" id="confirm-sheet">
+          <span class="ef-pill-track" aria-hidden="true"></span>
+          <span>确认切换模式</span>
+        </button>
+      </div>
+    </section>
+  </div>
+  <script type="module">
+    import { createMountainModel, renderMountainCropSvg } from '../assets/contours/terrain-engine.js';
+    const m = createMountainModel(2028);
+    document.getElementById('m-terrain').innerHTML = renderMountainCropSvg(m, { width: 430, height: 180, cropX: 2.1, cropY: 3.4, zoom: 2.6, levels: 7, minorOpacity: 0.06, majorOpacity: 0.11 });
+    const bg = document.getElementById('sheet-bg');
+    const sheet = document.getElementById('sheet');
+    const toggle = (open) => { bg.classList.toggle('is-open', open); sheet.classList.toggle('is-open', open); };
+    document.getElementById('open-sheet').addEventListener('click', () => toggle(true));
+    document.getElementById('close-sheet').addEventListener('click', () => toggle(false));
+    document.getElementById('confirm-sheet').addEventListener('click', () => toggle(false));
+    bg.addEventListener('click', () => toggle(false));
+  </script>
+</body>
+</html>
